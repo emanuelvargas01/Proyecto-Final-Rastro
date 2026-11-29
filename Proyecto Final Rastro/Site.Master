@@ -1,0 +1,393 @@
+﻿
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Proyecto_Final_Rastro.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RASTRO | Gestión de partes automotrices</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f3f6fa;
+            color: #1d2939;
+        }
+
+        .layout {
+            min-height: 100vh;
+        }
+
+        /* MENÚ LATERAL */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 255px;
+            background: #0c1b2e;
+            color: white;
+            padding: 25px 18px;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 8px 30px;
+            border-bottom: 1px solid #26384d;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 11px;
+            background: #1269b5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .brand-name span {
+            color: #36aaff;
+        }
+
+        .brand-subtitle {
+            font-size: 9px;
+            color: #9aafc5;
+            letter-spacing: 1px;
+            margin-top: 3px;
+        }
+
+        .menu-title {
+            color: #71869e;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 28px 10px 12px;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 12px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            color: #b9c9da;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .menu-link:hover,
+        .menu-link.active {
+            color: white;
+            background: #173b60;
+        }
+
+        .menu-link.active {
+            border-left: 3px solid #31a8ff;
+        }
+
+        .menu-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .menu-disabled {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 12px;
+            margin-bottom: 5px;
+            color: #657b93;
+            font-size: 13px;
+            cursor: default;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 18px 10px 5px;
+            border-top: 1px solid #26384d;
+            color: #71869e;
+            font-size: 11px;
+        }
+
+        /* CONTENIDO */
+
+        .main {
+            margin-left: 255px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 76px;
+            background: white;
+            border-bottom: 1px solid #e5eaf0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+        }
+
+        .topbar-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #172b45;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            background: #e4f2ff;
+            color: #1269b5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .user-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: #24364b;
+        }
+
+        .user-role {
+            font-size: 11px;
+            color: #8493a5;
+        }
+
+        .btn-logout {
+            border: 1px solid #e3e8ef;
+            background: white;
+            color: #475467;
+            padding: 9px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 15px;
+        }
+
+        .btn-logout:hover {
+            background: #fff1f0;
+            color: #c0392b;
+            border-color: #f2c6c3;
+        }
+
+        .content {
+            padding: 35px;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+            }
+
+            .topbar {
+                padding: 0 20px;
+            }
+
+            .content {
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .sidebar-footer {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .topbar {
+                height: auto;
+                min-height: 76px;
+                gap: 15px;
+                flex-wrap: wrap;
+                padding: 15px;
+            }
+
+            .content {
+                padding: 18px;
+            }
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <div class="layout">
+
+            <!-- MENÚ LATERAL -->
+            <aside class="sidebar">
+
+                <div class="brand">
+                    <div class="brand-icon">R</div>
+
+                    <div>
+                        <div class="brand-name">RAS<span>TRO</span></div>
+                        <div class="brand-subtitle">GESTIÓN AUTOMOTRIZ</div>
+                    </div>
+                </div>
+
+                <div class="menu-title">PRINCIPAL</div>
+
+                <a href="Default.aspx" class="menu-link active">
+                    <span class="menu-icon">&#9633;</span>
+                    Inicio
+                </a>
+
+                <div class="menu-title">GESTIÓN</div>
+
+                                <!-- CLIENTES -->
+                <a href="Clientes.aspx" class="menu-link">
+                    <span class="menu-icon">&#128101;</span>
+                    Clientes
+                </a>
+
+                <!-- USUARIOS: SOLO ADMINISTRADORES -->
+                <asp:PlaceHolder ID="phUsuarios" runat="server">
+                    <a href="Usuarios.aspx" class="menu-link">
+                        <span class="menu-icon">&#9787;</span>
+                        Usuarios
+                    </a>
+                </asp:PlaceHolder>
+
+               <a href="Categorias.aspx" class="menu-link">
+                    <span class="menu-icon">&#9638;</span>
+                     Categorías
+                    </a>
+
+                <a href="Inventario.aspx" class="menu-link">
+                 <span class="menu-icon">&#128230;</span>
+                    Inventario
+                </a>
+
+               
+                <div class="menu-title">COMERCIALIZACIÓN</div>
+
+                <!-- VENTAS -->
+                <a href="Ventas.aspx" class="menu-link">
+                    <span class="menu-icon">&#128722;</span>
+                    Ventas
+                </a>
+
+              <!-- REPORTES: ADMINISTRADOR Y OPERADOR -->
+                <asp:PlaceHolder ID="phReportes" runat="server">
+                    <a href="Reportes.aspx" class="menu-link">
+                        <span class="menu-icon">&#9636;</span>
+                        Reportes
+                    </a>
+                </asp:PlaceHolder>
+
+
+                <div class="sidebar-footer">
+                    RASTRO · Sistema de inventario
+                    <br />
+                    Versión 1.0
+                </div>
+
+            </aside>
+
+            <!-- ÁREA PRINCIPAL -->
+            <main class="main">
+
+                <header class="topbar">
+
+                    <div class="topbar-title">
+                        Panel de administración
+                    </div>
+
+                    <div class="user-area">
+
+                        <div class="user-avatar">U</div>
+
+                        <div class="user-info">
+                            <asp:Label
+                                ID="lblNombreUsuario"
+                                runat="server"
+                                CssClass="user-name">
+                            </asp:Label>
+
+                            <asp:Label
+                                ID="lblRolUsuario"
+                                runat="server"
+                                CssClass="user-role">
+                            </asp:Label>
+                        </div>
+
+                        <asp:Button
+                            ID="btnCerrarSesion"
+                            runat="server"
+                            Text="Cerrar sesión"
+                            CssClass="btn-logout"
+                            CausesValidation="false"
+                            OnClick="btnCerrarSesion_Click" />
+
+                    </div>
+
+                </header>
+
+                <section class="content">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                    </asp:ContentPlaceHolder>
+                </section>
+
+            </main>
+
+        </div>
+
+    </form>
+</body>
+</html>

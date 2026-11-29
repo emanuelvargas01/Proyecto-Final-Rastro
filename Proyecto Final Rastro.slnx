@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Datos/Datos.csproj" Id="93d9812f-7cca-4f61-8a83-881d37586ec8" />
+  <Project Path="Entidades/Entidades.csproj" Id="05a5366d-a7d2-4f63-8b69-968ca709348f" />
+  <Project Path="Negocio/Negocio.csproj" Id="6f7530b5-9f15-46ed-a30b-c71890176364" />
+  <Project Path="Proyecto Final Rastro/Proyecto Final Rastro.csproj" Id="33068b3a-e9f6-4556-a880-73294a9d66ba" />
+</Solution>
