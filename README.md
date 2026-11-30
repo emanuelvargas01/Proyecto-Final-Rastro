@@ -196,84 +196,83 @@ Proyecto-Final-Rastro/
 ## Resultados
 
 Capturas de algunos procesos al ejecutar el programa.
-<br>
-<br>
+<br><br>
+
 Página de inicio de sesión
 
 <img width="975" height="516" alt="image" src="https://github.com/user-attachments/assets/c29d36b3-311a-47c8-893e-90a94c41eee9" />
-<br>
+<br><br>
  
 Credenciales incorrectos
 
 <img width="371" height="511" alt="image" src="https://github.com/user-attachments/assets/0590798d-95ab-42b7-8687-a4b9144e2903" />
-<br>
+<br><br>
 
 
 ### Ingresar como operador
- <br>
+<br><br>
 Panel de inicio del operador
 <img width="975" height="515" alt="image" src="https://github.com/user-attachments/assets/43d90d77-8322-4460-a843-f696099047e0" />
-<br>
+<br><br>
  
 Gestión de clientes
 <img width="975" height="517" alt="image" src="https://github.com/user-attachments/assets/7ff13f6e-6349-44c1-b042-9eaab4bb75c1" />
-<br>
+<br><br>
  
 Gestión de categorías
 <img width="975" height="515" alt="image" src="https://github.com/user-attachments/assets/1b5d3d0b-ce5f-49c9-a4e0-4604e1c01533" />
-<br>
+<br><br>
  
 Inventario de partes
 <img width="975" height="515" alt="image" src="https://github.com/user-attachments/assets/e6507e8c-a701-4371-b38a-86a499676689" />
-<br>
+<br><br>
  
 Registrar venta
 <img width="975" height="516" alt="image" src="https://github.com/user-attachments/assets/e1095e39-1b71-42a4-8c6b-d64773ae881f" />
-<br>
+<br><br>
  
 Historial de ventas
 <img width="975" height="353" alt="image" src="https://github.com/user-attachments/assets/2ecd709d-971d-44fc-873a-95deee2e0a75" />
-<br>
+<br><br>
  
 Centro de reportes
 <img width="975" height="523" alt="image" src="https://github.com/user-attachments/assets/52342fb0-7590-4b38-b632-b68bb5005a07" />
-<br>
+<br><br>
 
 
 ### Ingresar como administrador
- <br>
+<br><br>
 Panel de inicio del administrador
 <img width="975" height="517" alt="image" src="https://github.com/user-attachments/assets/059f1a09-58a2-4bc7-b611-7e8f36240cc8" />
-<br>
+<br><br>
  
 Creación de nuevo usuario
 <img width="975" height="381" alt="image" src="https://github.com/user-attachments/assets/928f3a08-c21a-40b9-96bf-33932ea03cce" />
-<br>
+<br><br>
  
 Mensaje de éxito al crear un usuario nuevo
 <img width="975" height="430" alt="image" src="https://github.com/user-attachments/assets/f7705fdc-e1bd-42bd-9961-cb0753cea087" />
-<br>
+<br><br>
  
 Desactivar un usuario
 <img width="975" height="51" alt="image" src="https://github.com/user-attachments/assets/370de392-309a-434a-991d-915ca5edfc0b" />
-<br>
+<br><br>
  
 Revisar detalle de venta previa
 <img width="975" height="551" alt="image" src="https://github.com/user-attachments/assets/c028f3bc-c4f3-4280-81ce-eed89092d6a7" />
-<br>
+<br><br>
  
 Generar factura de venta a PDF
 <img width="865" height="546" alt="image" src="https://github.com/user-attachments/assets/4f40008b-1ba4-4779-a5d1-dd9b19c3a953" />
-<br>
+<br><br>
 
 
 ### Ingresar como vendedor
-<br>
+<br><br>
  
 Panel de inicio de vendedor
 <img width="975" height="506" alt="image" src="https://github.com/user-attachments/assets/261842b0-be98-4d77-905e-13a9dce49b06" />
-<br>
-<br>
+<br><br>
 
 # Conclusión
 
@@ -299,7 +298,7 @@ Matias, Aimee (4-751-2038)
 
 Vargas, Emanuel (8-1029-1000)
 
-<br>
+
 ## Fecha
 
 11 de diciembre de 2026, II semestre del año 2026
