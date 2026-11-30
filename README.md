@@ -192,80 +192,113 @@ Proyecto-Final-Rastro/
 - MySQL Server 8.0 y MySQL Workbench (o un cliente SQL equivalente).
 - IIS Express y acceso a NuGet para restaurar dependencias.
 
-### 1. Clonar el repositorio
 
-```bash
-git clone https://github.com/emanuelvargas01/Proyecto-Final-Rastro.git
-cd Proyecto-Final-Rastro
-```
+### Resultados
 
-También se puede descargar el código desde **Code > Download ZIP** en GitHub.
+Capturas de algunos procesos al ejecutar el programa.
+ 
 
-### 2. Configurar la base de datos
+Página de inicio de sesión
 
-1. Iniciar MySQL Server y conectarse desde MySQL Workbench con una cuenta que tenga permisos de creación de esquemas y usuarios.
-2. Abrir el archivo `Proyecto Final Base de Datos Final.sql`.
-3. Revisar la sección de creación del esquema y del usuario `app_rastro`. Sustituir la contraseña incluida por una propia y utilizar el nombre `db_rastro` de forma consistente, incluso en la instrucción `GRANT`.
-4. Agregar `USE db_rastro;` después de crear el esquema y antes de las instrucciones de creación de tablas, ya que el respaldo no incluye esa selección explícita.
-5. Ejecutar el script y comprobar que las siete tablas se hayan creado correctamente.
+<img width="975" height="516" alt="image" src="https://github.com/user-attachments/assets/c29d36b3-311a-47c8-893e-90a94c41eee9" />
 
-> **Precaución:** el respaldo contiene instrucciones `DROP TABLE IF EXISTS` y datos iniciales. Ejecutarlo sobre una base existente puede reemplazar su contenido. Usar una base de pruebas o realizar un respaldo previo.
+ 
+Credenciales incorrectos
 
-### 3. Configurar la conexión
+<img width="371" height="511" alt="image" src="https://github.com/user-attachments/assets/0590798d-95ab-42b7-8687-a4b9144e2903" />
 
-Abrir `Datos/D_Conexion.cs` y ajustar la cadena de conexión a los valores de la instalación local. Por ejemplo:
 
-```csharp
-private static readonly string CadenaConexion =
-    "Server=localhost;" +
-    "Port=3306;" +
-    "Database=db_rastro;" +
-    "Uid=app_rastro;" +
-    "Pwd=TU_CONTRASENA_LOCAL;";
-```
 
-La contraseña debe coincidir con la configurada para la cuenta MySQL. No publicar las credenciales reales en GitHub.
+# Ingresar como operador
+ 
+Panel de inicio del operador
+<img width="975" height="515" alt="image" src="https://github.com/user-attachments/assets/43d90d77-8322-4460-a843-f696099047e0" />
 
-### 4. Configurar las claves RSA
+ 
+Gestión de clientes
+<img width="975" height="517" alt="image" src="https://github.com/user-attachments/assets/7ff13f6e-6349-44c1-b042-9eaab4bb75c1" />
 
-La clave privada incluida en `App_Data` está protegida para el equipo donde se generó. Por ello, no necesariamente podrá utilizarse en otra computadora.
+ 
+Gestión de categorías
+<img width="975" height="515" alt="image" src="https://github.com/user-attachments/assets/1b5d3d0b-ce5f-49c9-a4e0-4604e1c01533" />
 
-En una instalación nueva de pruebas, respaldar y apartar **ambos** archivos (`rastro_private.key` y `rastro_public.key`) para que el sistema genere un nuevo par de claves cuando se requiera una operación criptográfica. Asegurar permisos de escritura en `App_Data` e `Imagenes/Inventario`.
+ 
+Inventario de partes
+<img width="975" height="515" alt="image" src="https://github.com/user-attachments/assets/e6507e8c-a701-4371-b38a-86a499676689" />
 
-> Las firmas existentes fueron generadas con el par de claves original y no podrán verificarse con una nueva clave pública. Una migración que deba conservar su validez requiere preservar la clave original mediante un procedimiento seguro; no sustituirla sin planificación.
+ 
+Registrar venta
+<img width="975" height="516" alt="image" src="https://github.com/user-attachments/assets/e1095e39-1b71-42a4-8c6b-d64773ae881f" />
 
-### 5. Ejecutar la aplicación
+ 
+Historial de ventas
+<img width="975" height="353" alt="image" src="https://github.com/user-attachments/assets/2ecd709d-971d-44fc-873a-95deee2e0a75" />
 
-1. Abrir `Proyecto Final Rastro.slnx` en Visual Studio.
-2. Restaurar los paquetes NuGet de la solución.
-3. Establecer `Proyecto Final Rastro` como proyecto de inicio.
-4. Compilar la solución y ejecutarla con **IIS Express (F5)**.
-5. Acceder a `Login.aspx` e iniciar sesión con una cuenta activa registrada en la base de datos.
+ 
+Centro de reportes
+<img width="975" height="523" alt="image" src="https://github.com/user-attachments/assets/52342fb0-7590-4b38-b632-b68bb5005a07" />
 
-El respaldo incluye cuentas iniciales con contraseñas almacenadas como hashes. Para acceder se necesita una credencial válida proporcionada por el equipo del proyecto; no es posible recuperar la contraseña original a partir del hash.
 
-## Interfaz y evidencias de funcionamiento
 
-Las siguientes pantallas fueron documentadas en el archivo de evidencias `Screenshots.docx` suministrado con el proyecto:
+# Ingresar como administrador
+ 
+Panel de inicio del administrador
+<img width="975" height="517" alt="image" src="https://github.com/user-attachments/assets/059f1a09-58a2-4bc7-b611-7e8f36240cc8" />
 
-| Pantalla | Evidencia documentada |
-| --- | --- |
-| Inicio de sesión | Formulario de acceso y mensaje de credenciales incorrectas (págs. 1–2). |
-| Panel del operador y clientes | Acceso al panel principal y listado de clientes con opciones de gestión (pág. 3). |
-| Categorías e inventario | Listados, filtros de búsqueda, estados, precios, existencias y fotografías (pág. 4). |
-| Ventas | Formulario de nueva venta e historial de transacciones (pág. 5). |
-| Reportes y panel del administrador | Indicadores, reporte general de inventario y opción de exportación a Excel (pág. 6). |
-| Administración de usuarios | Registro de usuarios, asignación de roles, listado y cambios de estado (pág. 7). |
-| Panel del vendedor | Inicio de sesión con el rol Vendedor y navegación correspondiente (pág. 8). |
+ 
+Creación de nuevo usuario
+<img width="975" height="381" alt="image" src="https://github.com/user-attachments/assets/928f3a08-c21a-40b9-96bf-33932ea03cce" />
 
-Estas evidencias ilustran el funcionamiento observado en el entorno de desarrollo; no sustituyen una ejecución o una suite de pruebas automatizadas.
+ 
+Mensaje de éxito al crear un usuario nuevo
+<img width="975" height="430" alt="image" src="https://github.com/user-attachments/assets/f7705fdc-e1bd-42bd-9961-cb0753cea087" />
 
-## Consideraciones para publicación y despliegue
+ 
+Desactivar un usuario
+<img width="975" height="51" alt="image" src="https://github.com/user-attachments/assets/370de392-309a-434a-991d-915ca5edfc0b" />
 
-Antes de utilizar el sistema fuera de un entorno de desarrollo, se recomienda retirar las credenciales del código fuente y del respaldo SQL, rotarlas si ya se publicaron, excluir las claves privadas del repositorio y sustituir los datos personales o de prueba por información ficticia. También conviene desactivar el modo de depuración, configurar HTTPS para el despliegue y revisar los permisos del servidor y la gestión de claves.
+ 
+Revisar detalle de venta previa
+<img width="975" height="551" alt="image" src="https://github.com/user-attachments/assets/c028f3bc-c4f3-4280-81ce-eed89092d6a7" />
 
-## Repositorio y licencia
+ 
+Generar factura de venta a PDF
+<img width="865" height="546" alt="image" src="https://github.com/user-attachments/assets/4f40008b-1ba4-4779-a5d1-dd9b19c3a953" />
 
-Código fuente: [Proyecto-Final-Rastro](https://github.com/emanuelvargas01/Proyecto-Final-Rastro).
 
-El repositorio incluye una licencia [MIT](LICENSE.txt).
+
+# Ingresar como vendedor
+
+ 
+Panel de inicio de vendedor
+<img width="975" height="506" alt="image" src="https://github.com/user-attachments/assets/261842b0-be98-4d77-905e-13a9dce49b06" />
+
+
+### Conclusión
+
+El desarrollo del proyecto RASTRO permitió implementar un sistema web orientado a la gestión y comercialización de piezas automotrices, centralizando la administración de usuarios, clientes, categorías, inventario, ventas y reportes en una sola plataforma. Mediante la implementación de estos módulos, se busca facilitar el control de las existencias, mejorar la organización de la información y agilizar los procesos administrativos y comerciales del negocio, proporcionando una herramienta funcional y de fácil utilización.
+Durante el desarrollo del sistema se pusieron en práctica los conocimientos adquiridos sobre programación web, bases de datos, arquitectura por capas y seguridad informática. La implementación de mecanismos de autenticación, asignación de permisos según el rol del usuario, cifrado de contraseñas mediante funciones hash y firmas digitales contribuyó a fortalecer la seguridad e integridad de la información. Asimismo, la elaboración de los diferentes modelos y diagramas permitió comprender mejor la estructura, el comportamiento y la interacción entre los componentes del sistema.
+En conclusión, RASTRO representa una solución tecnológica que responde a las necesidades identificadas en la gestión de un inventario de piezas automotrices. El proyecto permitió integrar diferentes conocimientos técnicos en una aplicación funcional, además de fortalecer las capacidades de análisis, diseño, programación y trabajo en equipo. Su arquitectura proporciona una base para futuras mejoras y la incorporación de nuevas funcionalidades conforme evolucionen las necesidades del negocio.
+
+
+
+### Referencias 
+
+Deitel, H. M., & Deitel, P. J. (2007). C# cómo programar (2.ª ed.). Pearson Educación. https://profesorezequielruizgarcia.wordpress.com/wp-content/uploads/2016/06/como-programar-en-c-segunda-edicion-deitel.pdf
+
+D’Andrea, E. (2021). MySQL 8: Lenguaje y diseño de bases de datos. https://www.edgardandrea.com/mysql-8-lenguaje-diseno-datos/
+
+Material didáctico proporcionado por la docente durante todo el curso.
+
+### Autores
+
+Anria, Ellis (8-1028-1825)
+
+Matias, Aimee (4-751-2038)
+
+Vargas, Emanuel (8-1029-1000)
+
+
+### Fecha
+
+11 de diciembre de 2026, II semestre del año 2026
